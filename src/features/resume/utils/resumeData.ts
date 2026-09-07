@@ -7,8 +7,20 @@ export function resumeData(): ResumeEntry[] {
       id: "job-1",
       company:
         "Ministère des Finances - Direction Générale des Finances Publiques",
-      role: "Inspecteur Programmeur - Responsable de Service Exploitation (Mainframe z/OS)",
-      period: "Mai 2024 -- Présent",
+      role: "Inspecteur Programmeur - Responsable de Service d'Exploitation (IBM AIX)",
+      period: "Septembre 2026 -- Présent",
+      location: "Marseille",
+      description: [
+        "Maintien en Condition Opérationnelle (MCO) et garantie de la haute disponibilité de 8 applications métiers sur environnement Unix (IBM AIX).",
+        "Gestion des incidents de production, et coordination des interventions avec les équipes de MOE",
+      ],
+    },
+    {
+      id: "job-2",
+      company:
+        "Ministère des Finances - Direction Générale des Finances Publiques",
+      role: "Inspecteur Programmeur - Responsable de Service d'Exploitation (Mainframe z/OS)",
+      period: "Mai 2024 -- Août 2026",
       location: "Marseille",
       description: [
         "Management d'une équipe de techniciens d'exploitation garantissant la continuité de service de la production.",
@@ -17,7 +29,7 @@ export function resumeData(): ResumeEntry[] {
       ],
     },
     {
-      id: "job-2",
+      id: "job-3",
       company: "DGFIP - Marseille",
       role: "Contrôleur Programmeur - Site National de Sécurité (DevSecOps)",
       period: "Mai 2023 -- Sept. 2023",
@@ -29,7 +41,7 @@ export function resumeData(): ResumeEntry[] {
       ],
     },
     {
-      id: "job-3",
+      id: "job-4",
       company: "DGFIP - Paris",
       role: "Agent Administratif des FIP - Fiscalité des particuliers",
       period: "Déc 2021 -- Oct. 2022",

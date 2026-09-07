@@ -49,7 +49,7 @@ export const ResumeSection: React.FC = () => {
             Service Record
           </h2>
           <a
-            href={getAssetUrl("/resume/cv_mazita_yann_06-2026.pdf")}
+            href={getAssetUrl("/resume/cv_mazita_yann_09-2026.pdf")}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
