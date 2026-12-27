@@ -9,7 +9,7 @@ export interface NavigationItem {
 export const navigationItems: NavigationItem[] = [
   {
     id: "home",
-    name: "HOME",
+    name: "Home",
     path: "/",
     component: () =>
       import("@/features/home/components/HomeSection").then((module) => ({
@@ -18,7 +18,7 @@ export const navigationItems: NavigationItem[] = [
   },
   {
     id: "projects",
-    name: "PROJECTS",
+    name: "Projects",
     path: "/projects",
     component: () =>
       import("@/features/projects/components/ProjectsSection").then(
@@ -27,7 +27,7 @@ export const navigationItems: NavigationItem[] = [
   },
   {
     id: "resume",
-    name: "RESUME",
+    name: "Resume",
     path: "/resume",
     component: () =>
       import("@/features/resume/components/ResumeSection").then((module) => ({
@@ -36,7 +36,7 @@ export const navigationItems: NavigationItem[] = [
   },
   {
     id: "skills",
-    name: "SKILLS",
+    name: "Skills",
     path: "/skills",
     component: () =>
       import("@/features/skills/components/SkillsSection").then((module) => ({

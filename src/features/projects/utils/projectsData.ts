@@ -5,23 +5,6 @@ import { getAssetUrl } from "@/common/utils/assets";
 export function projectsData(): PortfolioProject[] {
   return [
     {
-      name: "webgpu-test",
-      mediaUrl: getAssetUrl("videos/engine_demo_19-09-2025.mp4"),
-      //thumbnailUrl: getAssetUrl("thumbnails/engine_demo_web.jpg"),
-      projectLink: "https://www.github.com/yannmazita/webgpu-test",
-      techStack: [
-        "TypeScript",
-        "WGSL",
-        "WebGPU",
-        "Game Engine",
-        "ECS",
-        "Shaders",
-      ],
-      shortDescription: "Testing bed for GPU programming",
-      description:
-        "'no-name' custom WebGPU game engine, built from scratch in Typescript. Features get imlemented on a almost daily schedule.",
-    },
-    {
       name: "apexguessr",
       mediaUrl: getAssetUrl("videos/apexguessr.mp4"),
       //thumbnailUrl: getAssetUrl("thumbnails/apexguessr.jpg"),
@@ -37,6 +20,23 @@ export function projectsData(): PortfolioProject[] {
       shortDescription: "Geoguessr-inspired, circuit-guessing web game",
       description:
         "Built on a hybrid-cloud architecture (Hetzner, GCP, Cloudflare), Terraform IaC and GitHub Actions CI/CD.",
+    },
+    {
+      name: "webgpu-test",
+      mediaUrl: getAssetUrl("videos/engine_demo_19-09-2025.mp4"),
+      //thumbnailUrl: getAssetUrl("thumbnails/engine_demo_web.jpg"),
+      projectLink: "https://www.github.com/yannmazita/webgpu-test",
+      techStack: [
+        "TypeScript",
+        "WGSL",
+        "WebGPU",
+        "Game Engine",
+        "ECS",
+        "Shaders",
+      ],
+      shortDescription: "Testing bed for GPU programming",
+      description:
+        "'no-name' custom WebGPU game engine, built from scratch in Typescript. Features get imlemented on a almost daily schedule.",
     },
     {
       name: "playlistworks",
@@ -67,12 +67,11 @@ export function projectsData(): PortfolioProject[] {
     },
     {
       name: "This website :)",
-      mediaUrl: "some/link",
       projectLink: "https://www.github.com/yannmazita/portfolio",
       techStack: ["React", "Typescript", "CSS", "TailwindCSS", "React-Router"],
       shortDescription: "You're currently browsing it.",
       description:
-        "Drawing inspiration specifically from the early 2000s era of fast and nimble websites, Flash animations and Electroclash music.",
+        "A calm design in warm cream, charcoal and deep sea blue, with a light and a dark mode.",
     },
     /*
     {

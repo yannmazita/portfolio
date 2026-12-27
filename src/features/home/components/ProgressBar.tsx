@@ -17,14 +17,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   return (
     <div
       className={cn(
-        "h-2.5 w-full border border-white/20 bg-black/50 p-0.5",
+        "bg-secondary h-2 w-full overflow-hidden rounded-full",
         className,
       )}
     >
       <div
         className={cn(
-          "h-full w-full origin-left",
-          barColor ?? "bg-portfolio-primary",
+          "h-full w-full origin-left transition-transform duration-700",
+          barColor ?? "bg-sea",
         )}
         style={{ transform: `scaleX(${scale})` }}
       />

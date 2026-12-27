@@ -1,5 +1,6 @@
 // src/features/home/components/TypedText.tsx
 import { cn } from "@/common/shadcn/lib/utils";
+import { useMediaQuery } from "@/common/hooks/useMediaQuery";
 import { useSimpleTypewriter } from "../hooks/useSimpleTypewriter";
 
 /**
@@ -29,6 +30,12 @@ export const TypedText: React.FC<TypedTextProps> = ({
     startDelay,
   });
 
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)",
+  );
+
+  if (prefersReducedMotion) return <span className={className}>{text}</span>;
+
   return (
     <span className={cn("relative inline-block", className)}>
       {/* Invisible placeholder to reserve the full width and height */}
@@ -40,7 +47,7 @@ export const TypedText: React.FC<TypedTextProps> = ({
       <span className="absolute top-0 left-0">
         {displayText}
         {isTyping && (
-          <span className="animate-blink ml-px inline-block h-4 w-2 bg-current" />
+          <span className="animate-caret-blink ml-px inline-block h-4 w-2 bg-current" />
         )}
       </span>
     </span>

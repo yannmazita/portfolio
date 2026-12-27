@@ -24,12 +24,12 @@ const formatBytes = (megabytes: number) => {
 };
 
 const MemoryStatRow: React.FC<MemoryStatRowProps> = ({ label, stat }) => (
-  <div className="flex min-h-10 items-center gap-2 px-4 text-sm">
-    <span className="w-12 shrink-0 text-left text-white/70">{label}</span>
+  <div className="flex min-h-8 items-center gap-2 text-sm">
+    <span className="text-muted-foreground w-8 shrink-0">{label}</span>
     <div className="flex-1">
       <ProgressBar value={stat.percent} />
     </div>
-    <span className="w-28 shrink-0 text-right font-mono text-white">
+    <span className="shrink-0 text-right">
       {formatBytes(stat.used)} / {formatBytes(stat.total)}
     </span>
   </div>
