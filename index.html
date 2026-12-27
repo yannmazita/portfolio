@@ -49,6 +49,15 @@
 
     <!-- Language -->
     <meta http-equiv="content-language" content="en" />
+
+    <script>
+      // Before the first paint, so the page never flashes in the wrong mode.
+      // The rest is in src/core/stores/themeStore.ts.
+      (() => {
+        const isDark = localStorage.getItem("::THEME::") !== "light";
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

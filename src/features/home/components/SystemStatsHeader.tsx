@@ -34,17 +34,12 @@ export const SystemStatsHeader: React.FC<SystemStatsHeaderProps> = ({
 
   return (
     <div
-      className={cn(
-        "flex items-baseline justify-between p-2 text-sm text-white/90",
-        className,
-      )}
+      className={cn("flex items-baseline justify-between text-sm", className)}
     >
-      <h2 className="text-lg font-bold text-white">SYSTEM STATUS</h2>
+      <h2 className="text-lg font-semibold tracking-normal">System status</h2>
       <span>
         Uptime:{" "}
-        <span className="text-portfolio-secondary font-semibold">
-          {formatTime(uptime)}
-        </span>
+        <span className="text-sea font-semibold">{formatTime(uptime)}</span>
       </span>
     </div>
   );

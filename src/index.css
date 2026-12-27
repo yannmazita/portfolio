@@ -1,89 +1,67 @@
 /* src/index.css */
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter";
 
+/* The class is set by index.html and src/core/stores/themeStore.ts. */
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * The Mazita colors (mazita-theme.json in the mazita.world mockup). The
+ * accent used for highlights is defined last. Corners are square or clipped
+ * here, not rounded.
+ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  color-scheme: light;
 
-  --portfolio-primary: oklch(0.701 0.321 328.1);
-  --portfolio-secondary: oklch(0.796 0.295 142.5);
+  --radius: 0rem;
+  --background: #f7f0e8;
+  --foreground: #404548;
+  --card: #f3eadf;
+  --card-foreground: #404548;
+  --popover: #f3eadf;
+  --popover-foreground: #404548;
+  --primary: #404548;
+  --primary-foreground: #f7f0e8;
+  --secondary: #e1d4c3;
+  --secondary-foreground: #404548;
+  --muted: #eee5da;
+  --muted-foreground: #5f6568;
+  --accent: #e1d4c3;
+  --accent-foreground: #324b59;
+  --border: #c7c1b9;
+  --input: #c7c1b9;
+  --ring: #324b59;
+
+  --sea: #324b59;
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  color-scheme: dark;
 
-  --portfolio-primary: oklch(0.701 0.321 328.1);
-  --portfolio-secondary: oklch(0.796 0.295 142.5);
+  --background: #171d22;
+  --foreground: #ece6db;
+  --card: #20282f;
+  --card-foreground: #ece6db;
+  --popover: #20282f;
+  --popover-foreground: #ece6db;
+  --primary: #ece6db;
+  --primary-foreground: #171d22;
+  --secondary: #2c363e;
+  --secondary-foreground: #ece6db;
+  --muted: #20282f;
+  --muted-foreground: #a9b0b4;
+  --accent: #2c363e;
+  --accent-foreground: #a8c6da;
+  --border: #3d474f;
+  --input: #3d474f;
+  --ring: #7fa6c2;
+
+  --sea: #7fa6c2;
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter Variable", Helvetica, Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -98,86 +76,120 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sea: var(--sea);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 
-  --color-portfolio-primary: var(--portfolio-primary);
-  --color-portfolio-secondary: var(--portfolio-secondary);
-
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-swell: swell 6s ease-in-out infinite alternate;
+  --animate-flash: flash 9s linear infinite;
+  --animate-marquee: marquee 80s linear infinite;
 
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
     to {
       transform: translateX(-50%);
     }
   }
+
+  /* Distant lightning behind the clouds. */
+  @keyframes flash {
+    0%,
+    91%,
+    94%,
+    100% {
+      opacity: 0;
+    }
+    92% {
+      opacity: 0.35;
+    }
+    96% {
+      opacity: 0.2;
+    }
+  }
+
+  /* The sky and the sea of the globe on the home page. */
+  @keyframes drift {
+    from {
+      transform: scale(1.12) translateX(-4%);
+    }
+    to {
+      transform: scale(1.12) translateX(4%);
+    }
+  }
+  @keyframes swell {
+    from {
+      transform: scale(1.1) translate(-2%, -1.5%);
+    }
+    to {
+      transform: scale(1.14) translate(2%, 1.5%);
+    }
+  }
+}
+
+/* The centered column shared by the header, the pages and the footer. */
+@utility page-column {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1024px;
+  padding-inline: clamp(18px, 4.4vw, 45px);
+}
+
+/* Cuts off the bottom left corner. */
+@utility clip-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+/* The same for boxes with a border, which continues along the cut. */
+@utility clip-bl-border {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  background-image: linear-gradient(
+    45deg,
+    var(--clip-line, var(--border)) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+  background-origin: border-box;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground text-[1.0625rem] leading-normal;
+  }
+
+  h1 {
+    @apply font-mono text-[clamp(1.625rem,5vw,3rem)] leading-[1.15] font-bold tracking-tight text-balance uppercase;
+  }
+
+  h2 {
+    @apply font-mono text-2xl font-bold tracking-tight uppercase;
+  }
+
+  h3 {
+    @apply font-mono;
   }
 }
 
-@layer utilities {
-  /* 
-   * Navigation link text stabilization 
-   * 
-   * Prevents navigation linkfs from shifting when one becomes active,
-   * the invisible pseudo-elements reserves the necessary space width for text-semibold.
-   * */
-  .nav-link-text-stabilizer {
-    @apply relative;
-  }
-  .nav-link-text-stabilizer::after {
-    content: attr(data-text);
-    @apply invisible block h-0 font-semibold; /* Key properties for stabilization */
-    /* Apply same text styling as baseLinkClasses that affect width */
-    @apply text-sm tracking-wider uppercase;
-    /* Ensure pseudo-element doesn't show scrollbars if text somehow overflows zero height */
-    overflow: hidden;
-  }
-
-  /*
-   * Clip a corner of an element.
-   */
-  .clip-bl {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  }
-  .clip-br {
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 10px),
-      calc(100% - 10px) 100%,
-      0 100%
-    );
-  }
-  .clip-tl {
-    clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
-  }
-  .clip-tr {
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

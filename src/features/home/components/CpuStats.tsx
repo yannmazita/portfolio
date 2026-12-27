@@ -15,23 +15,21 @@ interface CpuStatsProps {
 
 export const CpuStats: React.FC<CpuStatsProps> = ({ usages, startTyping }) => {
   return (
-    <div className="grid grid-cols-1 gap-x-4 gap-y-1 px-2 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
       {CPU_CORES.map((core, index) => (
         <div key={core.id} className="flex items-center gap-2 text-sm">
-          <span className="w-6 shrink-0 text-right text-white/70">
-            {core.id}
-          </span>
+          <span className="text-muted-foreground w-3 shrink-0">{core.id}</span>
           <div className="flex-1">
             <ProgressBar value={usages[index] ?? 0} />
           </div>
-          <span className="text-portfolio-secondary w-20 shrink-0 text-left font-mono">
+          <span className="text-sea w-22 shrink-0">
             <TypedText
               text={`[${core.name}]`}
               start={startTyping}
               startDelay={index * 200}
             />
           </span>
-          <span className="w-12 shrink-0 text-right text-white">
+          <span className="w-12 shrink-0 text-right">
             {(usages[index] ?? 0).toFixed(1)}%
           </span>
         </div>

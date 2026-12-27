@@ -18,32 +18,19 @@ export const Terminal: React.FC<TerminalProps> = ({
   className,
 }) => {
   return (
-    <div
-      className={cn(
-        "font-mono text-lg text-white md:text-xl",
-        "w-full max-w-md text-left",
-        className,
-      )}
-    >
-      {!isComplete ? (
-        lines.map((line, index) => (
-          <div key={index}>
-            <span className="text-portfolio-secondary mr-2">{">"}</span>
-            <span>{line}</span>
-            {/* Show cursor only on the last line and if not complete */}
-            {index === lines.length - 1 && (
-              <span className="animate-blink ml-1" aria-hidden="true">
-                _
-              </span>
-            )}
-          </div>
-        ))
-      ) : (
-        <>
-          <span className="text-portfolio-secondary mr-2">{">"}</span>
-          <span>{lines[lines.length - 1]}</span>
-        </>
-      )}
+    // As tall as the finished text, so nothing below moves while it is typed.
+    <div className={cn("box-content min-h-[3lh] text-left", className)}>
+      {lines.map((line, index) => (
+        <div key={index}>
+          <span className="text-sea mr-2">{">"}</span>
+          <span>{line}</span>
+          {!isComplete && index === lines.length - 1 && (
+            <span className="animate-caret-blink ml-1" aria-hidden="true">
+              _
+            </span>
+          )}
+        </div>
+      ))}
     </div>
   );
 };

@@ -1,6 +1,6 @@
-// src/features/projects/hooks/useLightning.ts
+// src/common/components/Lightning/useLightning.ts
 import { useRef, useEffect, RefObject } from "react";
-import { LightningBolt, LightningOptions } from "../types";
+import { LightningBolt, LightningOptions } from "./types";
 import { random } from "@/common/utils/math";
 
 const DEFAULT_LIGHTNING_OPTIONS: LightningOptions = {
@@ -93,7 +93,7 @@ export const useLightning = (
         return config.perimeterSize(w, h);
       }
 
-      const scale = config.perimeterSize as number;
+      const scale = config.perimeterSize ?? 0.6;
 
       // Handle aspect ratio
       if (config.perimeterAspectRatio) {
@@ -181,6 +181,18 @@ export const useLightning = (
       }
     };
 
+    /** The circle that bolts follow, centered on the canvas. */
+    const getCircleRadius = () => getRectangleDimensions().width / 2;
+
+    /** Gets a position on the circle based on progress (0-1), clockwise. */
+    const getCirclePosition = (progress: number, radius: number) => {
+      const angle = progress * 2 * Math.PI;
+      return {
+        x: w / 2 + radius * Math.cos(angle),
+        y: h / 2 + radius * Math.sin(angle),
+      };
+    };
+
     const getStartPosition = (): {
       x: number;
       y: number;
@@ -210,7 +222,7 @@ export const useLightning = (
         const edgeIndex = Math.floor(random(0, 4));
         edge = ["top", "right", "bottom", "left"][edgeIndex] as typeof edge;
       } else {
-        edge = startPosition!;
+        edge = startPosition ?? "top";
       }
 
       let positionAlongEdge = random(0, 1);
@@ -309,17 +321,16 @@ export const useLightning = (
             ? config.maxPathLength(w, h)
             : config.maxPathLength;
 
-        if (config.perimeterMode === "rectangle") {
+        if (config.perimeterMode !== "none") {
           const { width: rectWidth, height: rectHeight } =
             getRectangleDimensions();
           const progress = random(0, 1);
           const direction =
             config.perimeterBidirectional && random(0, 1) > 0.5 ? -1 : 1;
-          const pos = getRectanglePerimeterPosition(
-            progress,
-            rectWidth,
-            rectHeight,
-          );
+          const pos =
+            config.perimeterMode === "circle"
+              ? getCirclePosition(progress, getCircleRadius())
+              : getRectanglePerimeterPosition(progress, rectWidth, rectHeight);
 
           lightning.push({
             x: pos.x,
@@ -358,6 +369,33 @@ export const useLightning = (
         const light = lightning[i];
 
         if (
+          config.perimeterMode === "circle" &&
+          light.perimeterProgress !== undefined
+        ) {
+          const radius = getCircleRadius();
+
+          if (radius === 0) {
+            lightning.splice(i, 1);
+            continue;
+          }
+
+          const progressDelta =
+            (light.speed / (2 * Math.PI * radius)) *
+            (light.perimeterDirection ?? 1);
+          light.perimeterProgress += progressDelta;
+          light.path.push(
+            getCirclePosition(light.perimeterProgress, radius + random(-4, 4)),
+          );
+
+          if (light.path.length > light.pathLimit) {
+            trails.push({
+              path: [...light.path],
+              age: 0,
+              lineWidth: light.lineWidth,
+            });
+            lightning.splice(i, 1);
+          }
+        } else if (
           config.perimeterMode === "rectangle" &&
           light.perimeterProgress !== undefined
         ) {
@@ -371,7 +409,7 @@ export const useLightning = (
           }
 
           const progressDelta =
-            (light.speed / perimeter) * light.perimeterDirection!;
+            (light.speed / perimeter) * (light.perimeterDirection ?? 1);
           light.perimeterProgress =
             (light.perimeterProgress + progressDelta) % 1;
           if (light.perimeterProgress < 0) light.perimeterProgress += 1;
@@ -470,7 +508,8 @@ export const useLightning = (
         opacityBuckets.get(bucketKey)?.push(trail);
       }
       for (const [opacity, trailBatch] of opacityBuckets) {
-        ctx.strokeStyle = `rgba(220, 235, 255, ${opacity * 0.8})`;
+        ctx.strokeStyle = config.strokeColor;
+        ctx.globalAlpha = opacity * 0.8;
         ctx.beginPath();
         for (const trail of trailBatch) {
           ctx.lineWidth = trail.lineWidth * opacity;
@@ -486,6 +525,7 @@ export const useLightning = (
         ctx.lineJoin = "round";
         ctx.stroke();
       }
+      ctx.globalAlpha = 1;
       ctx.shadowBlur = config.blur;
       ctx.shadowColor = config.blurColor;
       ctx.strokeStyle = config.strokeColor;
@@ -527,8 +567,13 @@ export const useLightning = (
     };
 
     const handleResize = () => {
-      w = canvas.width = canvas.offsetWidth;
-      h = canvas.height = canvas.offsetHeight;
+      // Drawn at the resolution of the screen, in CSS pixels.
+      const scale = window.devicePixelRatio;
+      w = canvas.offsetWidth;
+      h = canvas.offsetHeight;
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      ctx.scale(scale, scale);
       lightning.length = 0;
       trails.length = 0;
       lastTime = performance.now();

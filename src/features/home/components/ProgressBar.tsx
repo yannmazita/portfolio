@@ -15,16 +15,11 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const scale = Math.max(0, Math.min(100, value)) / 100;
 
   return (
-    <div
-      className={cn(
-        "h-2.5 w-full border border-white/20 bg-black/50 p-0.5",
-        className,
-      )}
-    >
+    <div className={cn("bg-secondary h-2 w-full", className)}>
       <div
         className={cn(
-          "h-full w-full origin-left",
-          barColor ?? "bg-portfolio-primary",
+          "h-full w-full origin-left transition-transform duration-700",
+          barColor ?? "bg-sea",
         )}
         style={{ transform: `scaleX(${scale})` }}
       />

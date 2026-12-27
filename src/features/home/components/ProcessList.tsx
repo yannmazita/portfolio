@@ -11,10 +11,10 @@ interface ProcessListProps {
 
 export const ProcessList: React.FC<ProcessListProps> = ({ startTyping }) => {
   return (
-    <div className="font-mono text-xs text-white/90">
+    <div className="text-xs">
       {/* Header */}
-      <div className="flex bg-white/10 px-2 py-1 font-bold">
-        <span className="w-12">PID</span>
+      <div className="bg-secondary text-secondary-foreground flex rounded-sm px-2 py-1 font-semibold">
+        <span className="w-16">PID</span>
         <span className="hidden w-16 sm:inline-block">USER</span>
         <span className="w-12 text-right">CPU%</span>
         <span className="hidden w-12 text-right sm:inline-block">MEM%</span>
@@ -24,18 +24,16 @@ export const ProcessList: React.FC<ProcessListProps> = ({ startTyping }) => {
       {/* Rows */}
       <div className="space-y-0.5 pt-1">
         {PROCESS_LIST.map((proc) => (
-          <div key={proc.pid} className="flex px-2 hover:bg-white/5">
-            <span className="w-12 text-white">{proc.pid}</span>
-            <span className="text-portfolio-secondary hidden w-16 sm:inline-block">
+          <div key={proc.pid} className="hover:bg-muted flex rounded-sm px-2">
+            <span className="w-16">{proc.pid}</span>
+            <span className="text-sea hidden w-16 sm:inline-block">
               {proc.user}
             </span>
-            <span className="w-12 text-right text-white/80">
-              {proc.cpu.toFixed(1)}
-            </span>
-            <span className="hidden w-12 text-right text-white/80 sm:inline-block">
+            <span className="w-12 text-right">{proc.cpu.toFixed(1)}</span>
+            <span className="hidden w-12 text-right sm:inline-block">
               {proc.mem.toFixed(1)}
             </span>
-            <span className="flex-1 truncate pl-4 text-white/70">
+            <span className="text-muted-foreground flex-1 truncate pl-4">
               <TypedText text={proc.command} start={startTyping} />
             </span>
           </div>

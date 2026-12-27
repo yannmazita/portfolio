@@ -1,32 +1,33 @@
 // src/features/home/components/HomeSection.tsx
-import { useTypewriter } from "../hooks/useTypewriter";
-import { Terminal } from "./Terminal";
-import { SystemStats } from "./SystemStats";
 import { Meta } from "@/common/components/Meta";
+import { ProjectCard } from "@/features/projects/components/ProjectCard";
+import { projectsData } from "@/features/projects/utils/projectsData";
+import { HeroSection } from "./HeroSection";
+import { SystemStats } from "./SystemStats";
 
-const TYPING_SEQUENCE: string[] = [
-  "Connecting to console...",
-  "Authenticating...",
-  "Connection established.",
-  "Hello, friend.",
-];
+const PROJECT_COUNT = 3;
 
 export const HomeSection: React.FC = () => {
-  const { displayLines, isComplete } = useTypewriter(TYPING_SEQUENCE, {
-    speed: 30,
-    lineDelay: 100,
-  });
-
   return (
-    <section className="flex flex-col items-center justify-center text-center">
-      <Meta title="Home" description="Yann Mazita (Yann-Patrick Mazita Kiaka) - Developer Portfolio" />
+    <div className="flex flex-col gap-16">
+      <Meta
+        title="Home"
+        description="Yann Mazita (Yann-Patrick Mazita Kiaka) - Developer Portfolio"
+      />
 
-      <div className="mb-16 flex flex-col items-center justify-center">
-        <Terminal lines={displayLines} isComplete={isComplete} />
-        {isComplete && (
-          <SystemStats startAnimations={isComplete} className="mt-12" />
-        )}
-      </div>
-    </section>
+      <HeroSection />
+      <SystemStats />
+
+      <section className="border-t pt-9">
+        <h2 className="text-[2rem]">Highlights</h2>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {projectsData()
+            .slice(0, PROJECT_COUNT)
+            .map((project) => (
+              <ProjectCard key={project.name} project={project} />
+            ))}
+        </div>
+      </section>
+    </div>
   );
 };

@@ -1,142 +1,127 @@
 // src/features/projects/components/ProjectsSection.tsx
-import { useRef, useState } from "react";
-import { useLightning } from "../hooks/useLightning";
-import { projectsData } from "../utils/projectsData";
+import { useState } from "react";
+import { Lightning } from "@/common/components/Lightning/Lightning";
+import { LightningOptions } from "@/common/components/Lightning/types";
 import { Meta } from "@/common/components/Meta";
+import { TagList } from "@/common/components/TagList";
+import { cn } from "@/common/shadcn/lib/utils";
+import { buttonVariants } from "@/common/shadcn/ui/button-variants";
+import { projectsData } from "../utils/projectsData";
+import { ProjectMedia } from "./ProjectMedia";
+
+/** Bolts run around the video, which takes 92% of the stage. */
+const FRAME_LIGHTNING: Partial<LightningOptions> = {
+  perimeterMode: "rectangle",
+  perimeterSize: 0.92,
+  perimeterAspectRatio: 16 / 9,
+  perimeterBidirectional: true,
+  minDelay: 5,
+  maxDelay: 50,
+  minCreateCount: 1,
+  maxCreateCount: 1,
+  minPathLength: 40,
+  maxPathLength: 80,
+  minSpeed: 15,
+  maxSpeed: 25,
+  minLineWidth: 2,
+  maxLineWidth: 3,
+};
+
+const twoDigits = (value: number) => value.toString().padStart(2, "0");
 
 export const ProjectsSection: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const projects = projectsData();
   const [projectIndex, setProjectIndex] = useState(0);
-  const perimeterSize = 85;
+  const project = projects[projectIndex];
 
-  const handlePreviousButton = () => {
-    setProjectIndex((prev) => (prev === 0 ? projects.length - 1 : prev - 1));
+  const move = (step: number) => {
+    setProjectIndex(
+      (prev) => (prev + step + projects.length) % projects.length,
+    );
   };
-  const handleNextButton = () => {
-    setProjectIndex((prev) => (prev + 1) % projects.length);
-  };
-
-  useLightning(canvasRef, {
-    perimeterMode: "rectangle",
-    perimeterSize: perimeterSize / 100,
-    perimeterAspectRatio: 16 / 9,
-    perimeterBidirectional: true,
-
-    minDelay: 5,
-    maxDelay: 50,
-
-    minCreateCount: 1,
-    maxCreateCount: 1,
-
-    minPathLength: (canvasWidth) => {
-      return canvasWidth > 1000 ? 80 : 40;
-    },
-    maxPathLength: (canvasWidth) => {
-      return canvasWidth > 1000 ? 120 : 50;
-    },
-
-    minSpeed: 15,
-    maxSpeed: 25,
-
-    minLineWidth: 2,
-    maxLineWidth: 3,
-    trailLength: 30,
-    blur: 20,
-    blurColor: "rgba(120, 180, 255, 0.8)",
-    strokeColor: "rgba(220, 235, 255, 1)",
-  });
 
   return (
-    <section className="relative flex flex-col items-center justify-center overflow-hidden">
+    <section className="mx-auto flex w-full max-w-3xl flex-col gap-5">
       <Meta
         title="Projects"
         description="Discover different projects I have built."
       />
 
-      {/* Project name */}
-      <h1 className="flex justify-center font-mono text-xl font-bold text-white">
-        {projects[projectIndex].name}
-      </h1>
+      <div className="space-y-2 text-center" aria-live="polite">
+        <h1>{project.name}</h1>
+        <p className="text-muted-foreground">{project.shortDescription}</p>
+      </div>
 
-      {/* Project link */}
-      <a
-        href={projects[projectIndex].projectLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-portfolio-primary mt-2 flex justify-center font-mono text-xs font-light hover:underline md:text-xl"
-      >
-        {projects[projectIndex].projectLink}
-      </a>
-
-      {/* Container for the image and canvas to ensure perfect alignment */}
-      <div className="relative mt-8 aspect-[16/9] w-full max-w-[1024px] md:mt-0">
-        {/* This container scales the image to fit inside the lightning perimeter */}
-        <div
-          className="absolute top-1/2 left-1/2 h-[85%] w-[85%] -translate-x-1/2 -translate-y-1/2"
-          style={{
-            width: `${perimeterSize}%`,
-            height: `${perimeterSize}%`,
-          }}
-        >
-          <video
-            key={projectIndex}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="h-full w-full object-cover text-white"
-            aria-label={`${projects[projectIndex].name} timelapse`}
-            poster={projects[projectIndex].thumbnailUrl}
-          >
-            <source src={projects[projectIndex].mediaUrl} type="video/mp4" />
-            {`${projects[projectIndex].name} timelapse video not supported.`}
-          </video>
+      <div className="relative aspect-video">
+        <div className="absolute inset-[4%]">
+          <ProjectMedia project={project} />
         </div>
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+        <Lightning options={FRAME_LIGHTNING} className="inset-0 size-full" />
       </div>
 
-      {/* Short description */}
-      <div className="flex min-h-20 flex-col justify-center text-center font-mono text-white md:min-h-fit">
-        {projects[projectIndex].shortDescription}
-      </div>
-
-      {/* Tech stack */}
-      <div className="min-h-20 font-mono font-bold text-white">
-        {projects[projectIndex].techStack &&
-          projects[projectIndex].techStack.length > 0 && (
-            <div className="mt-4 flex flex-wrap justify-center gap-2 py-1">
-              {projects[projectIndex].techStack.map((stack, index) => (
-                <span
-                  key={index}
-                  className="bg-cyan-800/50 px-2 py-0.5 text-xs text-cyan-200"
-                >
-                  {stack}
-                </span>
-              ))}
-            </div>
-          )}
-      </div>
-
-      {/* Longer Description */}
-      <div className="flex min-h-24 flex-col justify-center text-center font-mono text-sm text-white md:min-h-fit md:text-lg">
-        {projects[projectIndex].description}
-      </div>
-
-      {/* Project navigation */}
-      <div className="mt-2 flex flex-row gap-x-10">
+      <div className="flex items-center justify-between font-mono">
         <button
-          onClick={handlePreviousButton}
-          className="hover:text-portfolio-secondary text-portfolio-primary px-4 py-2 font-mono font-bold hover:underline active:underline"
+          type="button"
+          onClick={() => move(-1)}
+          className={buttonVariants({ variant: "secondary" })}
         >
           Previous
         </button>
+        <p className="text-muted-foreground text-sm">
+          {twoDigits(projectIndex + 1)} / {twoDigits(projects.length)}
+        </p>
         <button
-          onClick={handleNextButton}
-          className="hover:text-portfolio-secondary text-portfolio-primary px-4 py-2 font-mono font-bold hover:underline active:underline"
+          type="button"
+          onClick={() => move(1)}
+          className={buttonVariants({ variant: "secondary" })}
         >
           Next
         </button>
+      </div>
+
+      <ul className="grid grid-cols-5 gap-2">
+        {projects.map((item, index) => (
+          <li key={item.name}>
+            <button
+              type="button"
+              onClick={() => setProjectIndex(index)}
+              aria-label={item.name}
+              aria-current={index === projectIndex}
+              className={cn(
+                "focus-visible:outline-ring block w-full cursor-pointer border-2 transition-[opacity,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
+                index === projectIndex
+                  ? "border-sea"
+                  : "opacity-50 hover:opacity-100",
+              )}
+            >
+              <span className="block aspect-video overflow-hidden">
+                <ProjectMedia project={item} isStill />
+              </span>
+              <span className="hidden truncate p-1 font-mono text-xs sm:block">
+                {item.name}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-col items-start gap-5 border-t pt-5">
+        <p>{project.description}</p>
+        {project.techStack && <TagList tags={project.techStack} />}
+        <a
+          href={project.projectLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants()}
+        >
+          Discover
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover/button:translate-x-1"
+          >
+            →
+          </span>
+        </a>
       </div>
     </section>
   );
