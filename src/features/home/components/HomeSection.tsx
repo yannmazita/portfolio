@@ -19,7 +19,7 @@ export const HomeSection: React.FC = () => {
       <SystemStats />
 
       <section className="border-t pt-9">
-        <h2 className="text-[2rem]">Projects</h2>
+        <h2 className="text-[2rem]">Highlights</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {projectsData()
             .slice(0, PROJECT_COUNT)
