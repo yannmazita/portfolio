@@ -7,7 +7,7 @@ export const Card: React.FC<React.ComponentProps<"article">> = ({
 }) => (
   <article
     className={cn(
-      "bg-card text-card-foreground rounded-lg border p-5",
+      "bg-card text-card-foreground clip-bl-border border p-5",
       className,
     )}
     {...props}

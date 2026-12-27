@@ -47,7 +47,7 @@ export const TypedText: React.FC<TypedTextProps> = ({
       <span className="absolute top-0 left-0">
         {displayText}
         {isTyping && (
-          <span className="animate-caret-blink ml-px inline-block h-4 w-2 bg-current" />
+          <span className="animate-caret-blink ml-px inline-block h-[1em] w-[0.5em] bg-current align-[-0.125em]" />
         )}
       </span>
     </span>

@@ -7,13 +7,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * The Mazita theme (mazita-theme.json in the mazita.world mockup). The
- * accent used for highlights is defined last.
+ * The Mazita colors (mazita-theme.json in the mazita.world mockup). The
+ * accent used for highlights is defined last. Corners are square or clipped
+ * here, not rounded.
  */
 :root {
   color-scheme: light;
 
-  --radius: 0.6rem;
+  --radius: 0rem;
   --background: #f7f0e8;
   --foreground: #404548;
   --card: #f3eadf;
@@ -89,6 +90,30 @@
 
   --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-swell: swell 6s ease-in-out infinite alternate;
+  --animate-flash: flash 9s linear infinite;
+  --animate-marquee: marquee 80s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Distant lightning behind the clouds. */
+  @keyframes flash {
+    0%,
+    91%,
+    94%,
+    100% {
+      opacity: 0;
+    }
+    92% {
+      opacity: 0.35;
+    }
+    96% {
+      opacity: 0.2;
+    }
+  }
 
   /* The sky and the sea of the globe on the home page. */
   @keyframes drift {
@@ -117,6 +142,25 @@
   padding-inline: clamp(18px, 4.4vw, 45px);
 }
 
+/* Cuts off the bottom left corner. */
+@utility clip-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+/* The same for boxes with a border, which continues along the cut. */
+@utility clip-bl-border {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  background-image: linear-gradient(
+    45deg,
+    var(--clip-line, var(--border)) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+  background-origin: border-box;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -131,11 +175,15 @@
   }
 
   h1 {
-    @apply text-[clamp(2rem,5vw,3.125rem)] leading-[1.15] font-normal tracking-[-0.025em] text-balance;
+    @apply font-mono text-[clamp(1.625rem,5vw,3rem)] leading-[1.15] font-bold tracking-tight text-balance uppercase;
   }
 
   h2 {
-    @apply text-2xl font-normal tracking-[-0.02em];
+    @apply font-mono text-2xl font-bold tracking-tight uppercase;
+  }
+
+  h3 {
+    @apply font-mono;
   }
 }
 

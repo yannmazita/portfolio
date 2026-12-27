@@ -54,10 +54,7 @@
       // Before the first paint, so the page never flashes in the wrong mode.
       // The rest is in src/core/stores/themeStore.ts.
       (() => {
-        const choice = localStorage.getItem("::THEME::");
-        const isDark = choice
-          ? choice === "dark"
-          : matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = localStorage.getItem("::THEME::") !== "light";
         document.documentElement.classList.toggle("dark", isDark);
       })();
     </script>

@@ -16,12 +16,12 @@ export const Footer: React.FC = () => (
         href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="underline-offset-4 hover:underline"
+        className="font-mono underline-offset-4 hover:underline"
       >
         GitHub
       </a>
 
-      <p className="text-muted-foreground text-sm">
+      <p className="text-muted-foreground font-mono text-sm">
         &copy; {new Date().getFullYear()} Yann Mazita
       </p>
     </div>

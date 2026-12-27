@@ -9,10 +9,8 @@ interface SkillCardProps {
 
 export const SkillCard: React.FC<SkillCardProps> = ({ category }) => {
   return (
-    <Card className="space-y-4">
-      <h2 className="text-lg leading-tight font-semibold tracking-normal">
-        {category.title}
-      </h2>
+    <Card className="h-full space-y-4">
+      <h2 className="text-sea text-lg leading-tight">{category.title}</h2>
       <TagList tags={category.skills} />
     </Card>
   );

@@ -32,9 +32,10 @@ export const ErrorBoundary: React.FC = () => {
 
         <p className="text-lg break-words">{errorMessage}</p>
 
-        <p className="text-muted-foreground">
-          System encountered an unexpected condition
-        </p>
+        <div className="text-muted-foreground space-y-2 text-left font-mono text-sm">
+          <p>{">"} System encountered an unexpected condition</p>
+          <p>{">"} Attempting to recover...</p>
+        </div>
 
         <Link to="/" className={buttonVariants({ size: "lg" })}>
           Return to home

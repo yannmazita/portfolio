@@ -4,7 +4,7 @@ export const TagList: React.FC<{ tags: string[] }> = ({ tags }) => (
     {tags.map((tag) => (
       <li
         key={tag}
-        className="bg-secondary text-secondary-foreground rounded-sm px-2 py-0.5 text-xs font-medium"
+        className="bg-secondary text-secondary-foreground rounded-sm px-2 py-0.5 font-mono text-xs"
       >
         {tag}
       </li>

@@ -71,7 +71,7 @@ export function projectsData(): PortfolioProject[] {
       techStack: ["React", "Typescript", "CSS", "TailwindCSS", "React-Router"],
       shortDescription: "You're currently browsing it.",
       description:
-        "A calm design in warm cream, charcoal and deep sea blue, with a light and a dark mode.",
+        "A storm at sea, drawing inspiration from the early 2000s era of fast and nimble websites, Flash animations and Electroclash music.",
     },
     /*
     {

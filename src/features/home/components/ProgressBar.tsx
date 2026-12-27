@@ -15,12 +15,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const scale = Math.max(0, Math.min(100, value)) / 100;
 
   return (
-    <div
-      className={cn(
-        "bg-secondary h-2 w-full overflow-hidden rounded-full",
-        className,
-      )}
-    >
+    <div className={cn("bg-secondary h-2 w-full", className)}>
       <div
         className={cn(
           "h-full w-full origin-left transition-transform duration-700",

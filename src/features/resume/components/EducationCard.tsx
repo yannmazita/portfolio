@@ -10,14 +10,16 @@ export const EducationCard: React.FC<EducationCardProps> = ({ entry }) => {
   return (
     <Card>
       <div className="flex flex-col justify-between gap-x-6 sm:flex-row sm:items-baseline">
-        <h3 className="text-lg leading-snug font-semibold">
+        <h3 className="text-sea text-lg leading-snug font-bold">
           {entry.institution}
         </h3>
-        <p className="text-muted-foreground shrink-0 text-sm">{entry.period}</p>
+        <p className="text-muted-foreground shrink-0 font-mono text-sm">
+          {entry.period}
+        </p>
       </div>
       <div className="flex flex-col justify-between gap-x-6 sm:flex-row sm:items-baseline">
         <h4>{entry.degree}</h4>
-        <p className="text-muted-foreground shrink-0 text-sm">
+        <p className="text-muted-foreground shrink-0 font-mono text-sm">
           {entry.location}
         </p>
       </div>
