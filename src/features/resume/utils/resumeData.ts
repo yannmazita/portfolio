@@ -7,7 +7,7 @@ export function resumeData(): ResumeEntry[] {
       id: "job-1",
       company:
         "Ministère des Finances - Direction Générale des Finances Publiques",
-      role: "Inspecteur Programmeur - Responsable de Service d'Exploitation (IBM AIX)",
+      role: "Inspecteur Programmeur - Responsable d'Exploitation Applicative (IBM AIX)",
       period: "Septembre 2026 -- Présent",
       location: "Marseille",
       description: [
