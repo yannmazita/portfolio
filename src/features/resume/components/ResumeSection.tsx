@@ -29,7 +29,7 @@ export const ResumeSection: React.FC = () => {
       <div className="flex flex-col items-center gap-6 text-center">
         <h1>Resume</h1>
         <a
-          href={getAssetUrl("/resume/cv_mazita_yann_09-2026.pdf")}
+          href={getAssetUrl("/resume/cv_mazita_yann_12-2026.pdf")}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonVariants()}
