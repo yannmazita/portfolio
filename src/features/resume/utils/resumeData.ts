@@ -11,7 +11,7 @@ export function resumeData(): ResumeEntry[] {
       period: "Septembre 2026 -- Présent",
       location: "Marseille",
       description: [
-        "Maintien en Condition Opérationnelle (MCO) et garantie de la haute disponibilité de 8 applications métiers sur des LPAR GNU/Linux et Unix (IBM AIX).",
+        "Maintien en Condition Opérationnelle (MCO) et garantie de la haute disponibilité d'applications métiers sur des LPAR GNU/Linux et Unix (IBM AIX).",
         "Gestion des incidents de production, et coordination des interventions avec les équipes de MOE",
       ],
     },
