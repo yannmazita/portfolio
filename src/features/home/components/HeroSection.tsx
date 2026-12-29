@@ -37,8 +37,12 @@ export const HeroSection: React.FC = () => {
       </h1>
       <Globe isStormy={isConnected} />
       <p className="max-w-xl text-lg text-balance">
-        I&apos;m Yann Mazita, a developer specializing in React, Python,
-        TypeScript and full-stack development.
+        I&apos;m Yann Mazita, somewhere between full-stack and DevOps. I build
+        and run my own products, from code to infrastructure.
+      </p>
+      <p className="text-muted-foreground max-w-xl text-balance">
+        Right now I&apos;m learning Rust, and working with AI agents across
+        coding, debugging and infrastructure.
       </p>
       <Link to="/projects" className={buttonVariants({ size: "lg" })}>
         Explore my projects

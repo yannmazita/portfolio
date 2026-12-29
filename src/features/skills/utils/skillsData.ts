@@ -7,14 +7,25 @@ export function skillsData(): SkillCategory[] {
       id: "cloud-devops",
       title: "Cloud & DevOps",
       skills: [
-        "Google Cloud (GCP)",
+        "Google Cloud (Associate Cloud Engineer)",
         "Terraform",
+        "Ansible",
         "Docker",
         "Docker Compose",
         "GitHub Actions (CI/CD)",
-        "GNU/Linux",
-        "Bash Scripting",
+        "Cloudflare",
         "Git",
+      ],
+    },
+    {
+      id: "ai-engineering",
+      title: "AI-assisted Engineering",
+      skills: [
+        "Claude Code",
+        "OpenCode",
+        "Agent harness",
+        "Custom agent skills",
+        "Shared agent instructions (AGENTS.md)",
       ],
     },
     {
@@ -26,6 +37,7 @@ export function skillsData(): SkillCategory[] {
         "JavaScript",
         "SQL (Postgres, SQLite)",
         "Java",
+        "Rust (learning)",
         "HTML5 / CSS3",
       ],
     },
@@ -45,6 +57,11 @@ export function skillsData(): SkillCategory[] {
         "Zustand",
         "Pinia",
       ],
+    },
+    {
+      id: "operations",
+      title: "Operations",
+      skills: ["GNU/Linux", "Bash Scripting", "IBM AIX", "Incident management"],
     },
     {
       id: "tools",
