@@ -16,10 +16,11 @@ export function projectsData(): PortfolioProject[] {
         "FastAPI",
         "Postgres",
         "Docker",
+        "Terraform",
       ],
       shortDescription: "Geoguessr-inspired, circuit-guessing web game",
       description:
-        "Built on a hybrid-cloud architecture (Hetzner, GCP, Cloudflare), Terraform IaC and GitHub Actions CI/CD.",
+        "Runs on Cloud Run, Cloud SQL and Cloudflare, with Terraform IaC and GitHub Actions CI/CD.",
     },
     {
       name: "webgpu-test",
