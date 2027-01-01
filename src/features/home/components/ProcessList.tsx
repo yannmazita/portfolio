@@ -13,7 +13,7 @@ export const ProcessList: React.FC<ProcessListProps> = ({ startTyping }) => {
   return (
     <div className="text-xs">
       {/* Header */}
-      <div className="bg-secondary text-secondary-foreground flex rounded-sm px-2 py-1 font-semibold">
+      <div className="text-muted-foreground flex border-b pb-1.5">
         <span className="w-16">PID</span>
         <span className="hidden w-16 sm:inline-block">USER</span>
         <span className="w-12 text-right">CPU%</span>
@@ -22,9 +22,9 @@ export const ProcessList: React.FC<ProcessListProps> = ({ startTyping }) => {
       </div>
 
       {/* Rows */}
-      <div className="space-y-0.5 pt-1">
+      <div className="space-y-1 pt-2">
         {PROCESS_LIST.map((proc) => (
-          <div key={proc.pid} className="hover:bg-muted flex rounded-sm px-2">
+          <div key={proc.pid} className="flex">
             <span className="w-16">{proc.pid}</span>
             <span className="text-sea hidden w-16 sm:inline-block">
               {proc.user}

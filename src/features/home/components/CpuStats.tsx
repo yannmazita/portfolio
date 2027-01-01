@@ -15,7 +15,7 @@ interface CpuStatsProps {
 
 export const CpuStats: React.FC<CpuStatsProps> = ({ usages, startTyping }) => {
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+    <div className="space-y-1">
       {CPU_CORES.map((core, index) => (
         <div key={core.id} className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground w-3 shrink-0">{core.id}</span>

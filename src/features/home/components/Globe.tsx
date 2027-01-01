@@ -28,11 +28,11 @@ interface GlobeProps {
 
 /** The mazita.world globe, with a storm coming in after dark. */
 export const Globe: React.FC<GlobeProps> = ({ isStormy }) => (
-  <div className="relative w-full max-w-[340px]">
+  <div className="relative aspect-square h-[78%]">
     <div
       role="img"
       aria-label="A globe split between a stormy sky and open sea"
-      className="relative aspect-square overflow-hidden rounded-full"
+      className="relative size-full overflow-hidden rounded-full"
     >
       <div className="absolute inset-x-0 top-0 h-[54.4%] overflow-hidden">
         <img
