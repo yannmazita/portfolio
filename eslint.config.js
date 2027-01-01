@@ -1,20 +1,17 @@
 // @ts-check
+import { defineConfig } from "eslint/config";
 import globals from "globals";
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
-import tsPlugin from "@typescript-eslint/eslint-plugin";
 import eslintConfigPrettier from "eslint-config-prettier";
-import reactCompiler from "eslint-plugin-react-compiler";
 import reactHooks from "eslint-plugin-react-hooks";
-import reactRefresh from "eslint-plugin-react-refresh";
-import pluginQuery from "@tanstack/eslint-plugin-query";
+import { reactRefresh } from "eslint-plugin-react-refresh";
 
-export default tseslint.config(
+export default defineConfig(
   eslint.configs.recommended,
   ...tseslint.configs.strict,
   ...tseslint.configs.recommendedTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
-  ...pluginQuery.configs["flat/recommended"],
   {
     languageOptions: {
       parserOptions: {
@@ -23,13 +20,15 @@ export default tseslint.config(
       },
       globals: globals.browser,
     },
-    plugins: {
-      reactCompiler,
-      tsPlugin,
-      reactHooks,
-      reactRefresh,
-    },
-    extends: [eslintConfigPrettier],
+    extends: [
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite(),
+      eslintConfigPrettier,
+    ],
+  },
+  {
+    files: ["**/*.js"],
+    extends: [tseslint.configs.disableTypeChecked],
   },
   {
     ignores: ["dist/", "build/", "src/core/client/", "src/common/shadcn/"],

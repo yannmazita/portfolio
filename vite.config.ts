@@ -1,25 +1,21 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 
-const ReactCompilerConfig = {
-  /* ... */
-};
-
 export default defineConfig({
   plugins: [
-    react({
-      babel: {
-        plugins: [["babel-plugin-react-compiler", ReactCompilerConfig]],
-      },
-    }),
+    react(),
+    // @babel/core stays at 7: with 8, React Compiler 1.0 skips functions that
+    // have default values in destructured parameters.
+    babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
   envDir: "./",
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 });
