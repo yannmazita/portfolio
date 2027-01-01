@@ -105,6 +105,11 @@ export interface LightningOptions {
 
   /** The maximum number of physics ticks (at 60 ticks/sec) before a new lightning storm can be created. */
   maxDelay: number;
+  /**
+   * The number of physics ticks (at 60 ticks/sec) in which storms are created. The bolts that
+   * are running then finish, and the animation stops. Without it, the storm never ends.
+   */
+  duration?: number;
 
   // Bolt creation
 

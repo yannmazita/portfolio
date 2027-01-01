@@ -1,21 +1,21 @@
 // src/common/components/Layout/ThemeButton.tsx
-import { MoonIcon, SunIcon } from "lucide-react";
-import { buttonVariants } from "@/common/shadcn/ui/button-variants";
+import { cn } from "@/common/shadcn/lib/utils";
 import { toggleTheme, useIsDark } from "@/core/stores/themeStore";
 
-export const ThemeButton: React.FC = () => {
+/** A word that names the other mode and switches to it. */
+export const ThemeButton: React.FC<{ className?: string }> = ({
+  className,
+}) => {
   const isDark = useIsDark();
-  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
     <button
       type="button"
-      className={buttonVariants({ variant: "ghost", size: "icon" })}
-      aria-label={label}
-      title={label}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={toggleTheme}
+      className={cn("cursor-pointer", className)}
     >
-      {isDark ? <SunIcon /> : <MoonIcon />}
+      {isDark ? "light" : "dark"}
     </button>
   );
 };
