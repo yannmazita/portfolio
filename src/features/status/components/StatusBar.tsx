@@ -5,7 +5,10 @@ import { Fragment } from "react";
 // the number must be even.
 const COPIES = [0, 1, 2, 3];
 
-const MessageSeparator = () => <span className="mx-8 opacity-50">--</span>;
+/** The square that also marks the current label in the navigation. */
+const MessageSeparator = () => (
+  <span aria-hidden="true" className="mx-10 size-[3px] shrink-0 bg-current" />
+);
 
 /** Only the first copy is read aloud and reached with the keyboard. */
 const Messages: React.FC<{ isCopy: boolean }> = ({ isCopy }) => {
@@ -19,7 +22,7 @@ const Messages: React.FC<{ isCopy: boolean }> = ({ isCopy }) => {
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={isCopy ? -1 : undefined}
-        className="font-bold underline underline-offset-2 hover:opacity-80"
+        className="text-foreground underline underline-offset-4"
       >
         apexguessr.com
       </a>
@@ -28,10 +31,10 @@ const Messages: React.FC<{ isCopy: boolean }> = ({ isCopy }) => {
   ];
 
   return (
-    <div className="flex" aria-hidden={isCopy}>
+    <div className="flex items-center" aria-hidden={isCopy}>
       {messages.map((message, index) => (
         <Fragment key={index}>
-          <span className="px-4">{message}</span>
+          <span>{message}</span>
           <MessageSeparator />
         </Fragment>
       ))}
@@ -41,7 +44,7 @@ const Messages: React.FC<{ isCopy: boolean }> = ({ isCopy }) => {
 
 export const StatusBar: React.FC = () => {
   return (
-    <div className="bg-sea text-background clip-bl group flex h-8 w-full items-center overflow-hidden font-mono text-sm">
+    <div className="caps text-muted-foreground group flex h-8 w-full items-center overflow-hidden border-b">
       <div className="animate-marquee group-focus-within:paused group-hover:paused flex whitespace-nowrap">
         {COPIES.map((copy) => (
           <Messages key={copy} isCopy={copy > 0} />
