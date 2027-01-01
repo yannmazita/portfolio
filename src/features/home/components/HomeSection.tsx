@@ -17,7 +17,6 @@ export const HomeSection: React.FC = () => {
       />
 
       <HeroSection />
-      <SystemStats />
 
       <Panel title="Highlights">
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
@@ -28,6 +27,8 @@ export const HomeSection: React.FC = () => {
             ))}
         </div>
       </Panel>
+
+      <SystemStats />
     </div>
   );
 };
