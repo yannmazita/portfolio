@@ -1,127 +1,115 @@
 // src/features/projects/components/ProjectsSection.tsx
 import { useState } from "react";
+import { Arrow } from "@/common/components/Arrow";
 import { Lightning } from "@/common/components/Lightning/Lightning";
 import { LightningOptions } from "@/common/components/Lightning/types";
 import { Meta } from "@/common/components/Meta";
+import { Panel } from "@/common/components/Panel";
 import { TagList } from "@/common/components/TagList";
 import { cn } from "@/common/shadcn/lib/utils";
 import { buttonVariants } from "@/common/shadcn/ui/button-variants";
 import { projectsData } from "../utils/projectsData";
 import { ProjectMedia } from "./ProjectMedia";
+import { ProjectStrip } from "./ProjectStrip";
 
-/** Bolts run around the video, which takes 92% of the stage. */
+/** How far the canvas reaches beyond the picture, for the glow (`-inset-4`). */
+const CANVAS_MARGIN = 16;
+
+/** Bolts run around the picture when a project opens, then it is calm. */
 const FRAME_LIGHTNING: Partial<LightningOptions> = {
+  duration: 45,
   perimeterMode: "rectangle",
-  perimeterSize: 0.92,
-  perimeterAspectRatio: 16 / 9,
+  perimeterSize: (width, height) => ({
+    width: width - 2 * CANVAS_MARGIN,
+    height: height - 2 * CANVAS_MARGIN,
+  }),
   perimeterBidirectional: true,
-  minDelay: 5,
-  maxDelay: 50,
+  minDelay: 1,
+  maxDelay: 15,
   minCreateCount: 1,
-  maxCreateCount: 1,
-  minPathLength: 40,
-  maxPathLength: 80,
-  minSpeed: 15,
-  maxSpeed: 25,
+  maxCreateCount: 3,
+  minPathLength: 30,
+  maxPathLength: 60,
+  minSpeed: 18,
+  maxSpeed: 30,
   minLineWidth: 2,
   maxLineWidth: 3,
 };
 
-const twoDigits = (value: number) => value.toString().padStart(2, "0");
-
+/**
+ * The stage of mazita.world: a headline beside a picture, a strip to choose
+ * from, and a panel that hangs from the strip. Its columns are the pictures of
+ * the strip, and the keys make the parts draw themselves for each project.
+ */
 export const ProjectsSection: React.FC = () => {
   const projects = projectsData();
-  const [projectIndex, setProjectIndex] = useState(0);
-  const project = projects[projectIndex];
-
-  const move = (step: number) => {
-    setProjectIndex(
-      (prev) => (prev + step + projects.length) % projects.length,
-    );
-  };
+  const [projectName, setProjectName] = useState(projects[0].name);
+  const project =
+    projects.find((item) => item.name === projectName) ?? projects[0];
 
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col gap-5">
+    <section>
       <Meta
         title="Projects"
         description="Discover different projects I have built."
       />
 
-      <div className="space-y-2 text-center" aria-live="polite">
-        <h1>{project.name}</h1>
-        <p className="text-muted-foreground">{project.shortDescription}</p>
-      </div>
-
-      <div className="relative aspect-video">
-        <div className="absolute inset-[4%]">
-          <ProjectMedia project={project} />
-        </div>
-        <Lightning options={FRAME_LIGHTNING} className="inset-0 size-full" />
-      </div>
-
-      <div className="flex items-center justify-between font-mono">
-        <button
-          type="button"
-          onClick={() => move(-1)}
-          className={buttonVariants({ variant: "secondary" })}
-        >
-          Previous
-        </button>
-        <p className="text-muted-foreground text-sm">
-          {twoDigits(projectIndex + 1)} / {twoDigits(projects.length)}
-        </p>
-        <button
-          type="button"
-          onClick={() => move(1)}
-          className={buttonVariants({ variant: "secondary" })}
-        >
-          Next
-        </button>
-      </div>
-
-      <ul className="grid grid-cols-5 gap-2">
-        {projects.map((item, index) => (
-          <li key={item.name}>
-            <button
-              type="button"
-              onClick={() => setProjectIndex(index)}
-              aria-label={item.name}
-              aria-current={index === projectIndex}
-              className={cn(
-                "focus-visible:outline-ring block w-full cursor-pointer border-2 transition-[opacity,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
-                index === projectIndex
-                  ? "border-sea"
-                  : "opacity-50 hover:opacity-100",
-              )}
-            >
-              <span className="block aspect-video overflow-hidden">
-                <ProjectMedia project={item} isStill />
-              </span>
-              <span className="hidden truncate p-1 font-mono text-xs sm:block">
-                {item.name}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex flex-col items-start gap-5 border-t pt-5">
-        <p>{project.description}</p>
-        {project.techStack && <TagList tags={project.techStack} />}
-        <a
-          href={project.projectLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants()}
-        >
-          Discover
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover/button:translate-x-1"
+      <div className="grid md:grid-cols-5">
+        <div className="relative aspect-video md:col-span-3 md:col-start-3">
+          <div
+            key={project.name}
+            className="clip-bl bg-muted picture-reveal size-full"
           >
-            →
-          </span>
-        </a>
+            <ProjectMedia project={project} />
+          </div>
+          <Lightning
+            key={`${project.name} lightning`}
+            options={FRAME_LIGHTNING}
+            className="-inset-4 z-10 size-[calc(100%+2rem)]"
+          />
+        </div>
+        <div
+          aria-live="polite"
+          className="py-3 pr-4 md:col-span-2 md:row-start-1 md:self-end"
+        >
+          <h1 key={project.name} className="headline">
+            {project.name}
+          </h1>
+        </div>
+      </div>
+
+      <ProjectStrip
+        projects={projects}
+        current={project}
+        onSelect={(item) => setProjectName(item.name)}
+      />
+
+      <div key={project.name} className="grid gap-y-8 md:grid-cols-5">
+        <Panel
+          title={
+            <span className="block text-balance">
+              {project.shortDescription}
+            </span>
+          }
+          className="md:col-span-4 md:col-start-2"
+        >
+          <p className="max-w-xl">{project.description}</p>
+          <a
+            href={project.projectLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants(), "mt-6")}
+          >
+            Discover
+            <Arrow />
+          </a>
+        </Panel>
+        {project.techStack && (
+          <TagList
+            tags={project.techStack}
+            className="max-md:pl-3.5 md:row-start-1 md:flex-col md:pt-8"
+          />
+        )}
       </div>
     </section>
   );

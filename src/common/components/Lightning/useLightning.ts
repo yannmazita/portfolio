@@ -79,6 +79,7 @@ export const useLightning = (
     const trails: TrailSegment[] = [];
     let lightTimeCurrent = 0;
     let lightTimeTotal = random(config.minDelay, config.maxDelay);
+    let ticksLeft = config.duration ?? Infinity;
 
     let lastTime = performance.now();
     let accumulator = 0;
@@ -546,7 +547,6 @@ export const useLightning = (
     };
 
     const animate = (currentTime: number) => {
-      animationFrameId.current = requestAnimationFrame(animate);
       let deltaTime = currentTime - lastTime;
       lastTime = currentTime;
       if (deltaTime > 250) {
@@ -555,7 +555,8 @@ export const useLightning = (
       accumulator += deltaTime;
       while (accumulator >= timestep) {
         lightTimeCurrent++;
-        if (lightTimeCurrent >= lightTimeTotal) {
+        ticksLeft--;
+        if (ticksLeft > 0 && lightTimeCurrent >= lightTimeTotal) {
           createLightning();
           lightTimeCurrent = 0;
           lightTimeTotal = random(config.minDelay, config.maxDelay);
@@ -564,6 +565,10 @@ export const useLightning = (
         accumulator -= timestep;
       }
       drawFrame(deltaTime);
+
+      // The storm is over and its last trail has faded.
+      if (ticksLeft <= 0 && !lightning.length && !trails.length) return;
+      animationFrameId.current = requestAnimationFrame(animate);
     };
 
     const handleResize = () => {
