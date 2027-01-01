@@ -29,9 +29,8 @@ npm run build
 
 There are no tests: check visible changes in a browser with `npm run dev`.
 
-`npm run lint` already reports errors on `main` (`eslint.config.js` and
-`ErrorBoundary.tsx`). Add no new ones, and do not fix unrelated ones in the same
-change.
+`npm run lint` already reports errors on `main` (`ErrorBoundary.tsx`). Add no new
+ones, and do not fix unrelated ones in the same change.
 
 ## Constraints
 

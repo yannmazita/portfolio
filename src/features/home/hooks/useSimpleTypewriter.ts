@@ -23,36 +23,33 @@ export const useSimpleTypewriter = (
 ) => {
   const { speed = DEFAULT_SPEED, startDelay = DEFAULT_START_DELAY } = options;
   const [displayText, setDisplayText] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
+  const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
-    if (!start || !text) {
-      // Reset if start is false or text is empty
-      setDisplayText("");
-      setIsTyping(false);
-      return;
-    }
+    if (!start || !text) return;
 
-    setDisplayText(""); // Clear previous text
-    setIsTyping(true);
-
+    let typingInterval: ReturnType<typeof setInterval> | undefined;
     const startTimeout = setTimeout(() => {
       let i = 0;
-      const typingInterval = setInterval(() => {
+      typingInterval = setInterval(() => {
         if (i < text.length) {
           i++;
           setDisplayText(text.substring(0, i));
         } else {
           clearInterval(typingInterval);
-          setIsTyping(false);
+          setIsDone(true);
         }
       }, speed);
-
-      return () => clearInterval(typingInterval);
     }, startDelay);
 
-    return () => clearTimeout(startTimeout);
+    return () => {
+      clearTimeout(startTimeout);
+      clearInterval(typingInterval);
+      // Start over if the text changes or the animation is stopped
+      setDisplayText("");
+      setIsDone(false);
+    };
   }, [text, start, speed, startDelay]);
 
-  return { displayText, isTyping };
+  return { displayText, isTyping: start && text !== "" && !isDone };
 };
