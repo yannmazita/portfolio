@@ -13,7 +13,7 @@
  *
  * The display face, the small labels, the hairlines, the bracket and the drawn
  * arrow come from the flash mockup (mazita-world/mazita-world-mockup-flash),
- * with its three colors: --page, --rule and --ghost.
+ * with its two colors: --rule and --ghost.
  */
 :root {
   color-scheme: light;
@@ -30,8 +30,6 @@
   --border: #c7c1b9;
   --ring: #324b59;
 
-  /* Beside the pages, on a screen that is wider than them. */
-  --page: #e6dccd;
   /* Hairlines that draw a shape. They are darker than the borders. */
   --rule: color-mix(in srgb, var(--foreground) 58%, var(--background));
   /* Large headlines only: 3:1 on the background. Small text is muted. */
@@ -58,7 +56,6 @@
   --border: #3d474f;
   --ring: #7fa6c2;
 
-  --page: #0f1418;
   /* Repeated: a mix keeps the colors of the place where it is written. */
   --rule: color-mix(in srgb, var(--foreground) 58%, var(--background));
   --ghost: color-mix(in srgb, var(--foreground) 46%, var(--background));
@@ -82,7 +79,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --color-page: var(--page);
   --color-rule: var(--rule);
   --color-ghost: var(--ghost);
   --color-sea: var(--sea);
@@ -318,12 +314,11 @@
   }
 
   html {
-    @apply bg-page font-sans antialiased;
+    @apply font-sans antialiased;
   }
 
-  /* The pages stand on the lighter ground, like the stage of the mockup. */
   body {
-    @apply bg-background text-foreground mx-auto min-h-screen max-w-[90rem] text-[1.0625rem] leading-normal;
+    @apply bg-background text-foreground min-h-screen text-[1.0625rem] leading-normal;
   }
 
   h1 {
